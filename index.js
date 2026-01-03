@@ -9,6 +9,10 @@ import fs from "fs"
 inquirer
   .prompt([{
     type:'input',
+    name:'name',
+    message:"What is your name ?"
+  },{
+    type:'input',
     name:'phone',
     message:"What's your phone number?",
     validate: function (input) {
@@ -20,9 +24,10 @@ inquirer
   }
   ])
   .then((answers) => {
-    const qr_svg=qr.image(answers.phone, {type:'svg'});
+    const qr_svg=qr.image(answers.name +":"+answers.phone, {type:'svg'});
     qr_svg.pipe(fs.createWriteStream(answers.phone+".svg"));
-    fs.writeFile("num.txt",answers.phone,(err)=>{
+    fs.writeFile("num.txt",
+      answers.name+":"+answers.phone,(err)=>{
         if(err)throw err 
     })
     
